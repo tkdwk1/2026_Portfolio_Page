@@ -55,6 +55,11 @@ const projects = [
       learn: '장바구니 배열, 합계 계산, localStorage 저장', 
       url: 'https://tkdwk1.github.io/Cafe-Kiosk_Page/' },
     { date: '2026.11', tech: 'HTML, CSS, JavaScript', 
+      title: '오늘의 운세 뽑기', type: '앱', 
+      summary: '오늘의 운세를 뽑아 점쳐봅니다.', 
+      learn: 'Math.random, 배열에서 무작위 선택', 
+      url: 'https://tkdwk1.github.io/Fortune_Draw_Page/' },
+    { date: '2026.11', tech: 'HTML, CSS, JavaScript', 
       title: '명함 제작 앱', type: '앱', 
       summary: '원하는 내용을 입력해 실시간으로 명함을 만듭니다.', 
       learn: '입력값 읽기', 
@@ -64,6 +69,11 @@ const projects = [
       summary: '6번의 기회로 특정 단어를 맞히는 행맨 퀴즈 게임입니다.', 
       learn: '단어 배열, 입력값 비교,',
       url: 'https://tkdwk1.github.io/HangMan_Page/' }, 
+    { date: '2026.11', tech: 'HTML, CSS, JavaScript', 
+      title: '포트폴리오', type: '웹사이트', 
+      summary: '자기 소개와 프로젝트 기록을 담은 포트폴리오 페이지입니다.', 
+      learn: '웹사이트 구조, CSS 꾸미기, JavaScript로 카드 만들기', 
+      url: 'https://tkdwk1.github.io/2026_Portfolio_Page/' }
 ];
 /* ===== 영역 3. 카드 하나 만들기 =====
    프로젝트 정보 하나를 받아서, 카드 요소 하나를 만들어 돌려주는 함수입니다.

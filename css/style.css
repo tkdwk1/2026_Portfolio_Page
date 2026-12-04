@@ -1,0 +1,574 @@
+/* =========================================================
+   프로젝트 기록 포트폴리오 (원색 블록 디자인) - css/style.css
+   - 영역 1(:root 변수)은 제공됩니다.
+   - 영역 2부터 12까지는 학생이 작성합니다. ("따라 하기" 문서의 3장 또는 4장)
+   - 색은 직접 쓰지 않고 var(--이름) 으로만 사용합니다.
+   ========================================================= */
+
+/* ===== 영역 1. 색과 글꼴 변수 (제공) ===== */
+:root {
+    --ink: #1a1a2e;
+    --white: rgb(237, 238, 255);
+    --yellow: #80a5d1a4;
+    --sky: #6fd6d0;
+    --coral: #ff8fa9;
+    --mint: #d6ce82;
+    --border: 3px solid var(--ink);
+    --pop: 6px 6px 0 var(--ink);
+    --display: 'Black Han Sans', sans-serif;
+    --sans: 'Gowun Batang', 'Batang', serif;
+    --nav-h: 4.4rem;
+}
+
+/* ---------------------------------------------------------
+   색상 제안 3가지
+   위 :root 의 기본 색 대신 쓰고 싶은 제안이 있으면,
+   그 제안의 값을 :root 의 같은 이름 변수에 옮겨 적으세요.
+   제안에 없는 변수는 그대로 둡니다.
+   직접 고른 색을 써도 됩니다.
+   [제안 1] 복숭아와 라벤더 - 부드러운 파스텔. 디저트 가게 같은 느낌
+       --ink: #151515;
+       --yellow: #ffd6a5;
+       --sky: #cdb4ff;
+       --coral: #ff9fb2;
+       --mint: #b9f0d0;
+
+   [제안 2] 레트로 팝 - 선명한 주황과 청록. 포스터 같은 느낌
+       --ink: #1a1a2e;
+       --yellow: #ffb347;
+       --sky: #6fd6d0;
+       --coral: #ff6f91;
+       --mint: #c8e86a;
+
+   [제안 3] 차분한 어스 - 흙과 풀빛의 낮은 채도. 공방 같은 느낌
+       --ink: #26231f;
+       --yellow: #f2d58a;
+       --sky: #a9d0c8;
+       --coral: #e8a48f;
+       --mint: #c9d9a3;
+--------------------------------------------------------- */
+
+/* ===== 영역 2. 기본 설정 =====
+   모든 요소의 여백과 크기 계산 방식, 글꼴, 글자색, 링크 모양, 가운데 정렬 상자와 구역 제목을 정합니다. 
+   부드럽게 스크롤되도록 하는 설정도 여기에 둡니다.
+*/
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+} 
+  
+html { 
+    scroll-behavior: smooth; 
+    scroll-padding-top: var(--nav-h); 
+} 
+  
+body { 
+    font-family: var(--sans); 
+    font-weight: 400; 
+    color: var(--ink); 
+    background: var(--white); 
+    line-height: 1.85; 
+    word-break: keep-all; 
+} 
+  
+a { 
+    color: inherit; 
+} 
+  
+:focus-visible { 
+    outline: 4px solid var(--coral); 
+    outline-offset: 3px; 
+} 
+  
+.inner { 
+    width: 90%; 
+    max-width: 68rem; 
+    margin: 0 auto; 
+} 
+  
+h2 { 
+    font-family: var(--display); 
+    font-weight: 400; 
+    font-size: clamp(2.2rem, 5vw, 3.4rem); 
+    line-height: 1.2; 
+    margin-bottom: .6rem; 
+} 
+  
+.intro { 
+    max-width: 34em; 
+    margin-bottom: 3rem; 
+    font-size: 1.05rem; 
+} 
+
+/* ===== 영역 3. 상단 메뉴 =====
+   화면 위에 고정되는 메뉴의 배경, 높이, 아래 굵은 선, 로고와 메뉴 글자의 배치를 꾸밉니다. 
+   마우스를 올렸을 때의 변화도 정합니다.
+*/
+.nav { 
+    position: sticky; 
+    top: 0; 
+    z-index: 10; 
+    height: var(--nav-h); 
+    background: var(--white); 
+    border-bottom: var(--border); 
+} 
+  
+.nav .inner { 
+    height: 100%; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+} 
+  
+.brand { 
+    font-family: var(--sans); 
+    font-weight: 700; 
+    font-size: 1.5rem; 
+    text-decoration: none; 
+} 
+  
+.menu { 
+    display: flex; 
+    gap: .5rem; 
+} 
+  
+.menu a { 
+   text-decoration: none;  
+   font-weight: 700; 
+   padding: .3rem .9rem; 
+   border: 2px solid transparent; 
+   transition: background .15s, border-color .15s; 
+} 
+.menu a:hover { 
+   background: var(--yellow); 
+   border-color: var(--ink); 
+} 
+/* ===== 영역 4. 섹션 공통과 배경색 =====
+   구역 공통 여백과 굵은 아래 선을 정하고, 구역마다 배경색이 번갈아 바뀌도록 구역별 배경색을 정합니다.
+*/
+.sec { 
+    padding: 6rem 0; 
+    border-bottom: var(--border); 
+} 
+  
+#top { 
+    background: var(--yellow); 
+} 
+  
+#about { 
+    background: var(--white); 
+} 
+  
+#results { 
+    background: var(--sky); 
+} 
+  
+#projects { 
+    background: var(--white); 
+} 
+  
+#retro { 
+    background: var(--coral); 
+} 
+  
+#contact { 
+    background: var(--yellow); 
+} 
+/* ===== 영역 5. 첫 화면 =====
+   아주 큰 제목, 설명 글, 버튼, 그림자가 있는 기록 정보 상자를 꾸미고 두 칸으로 배치합니다.
+*/
+.hero { 
+    padding: 5rem 0 6rem; 
+} 
+  
+.hero .inner { 
+    display: grid; 
+    grid-template-columns: 1.7fr 1fr; 
+    gap: 3.5rem; 
+    align-items: end; 
+} 
+  
+.tag { 
+    display: inline-block; 
+    background: var(--white); 
+    border: var(--border); 
+    padding: .1rem 1rem; 
+    font-weight: 700; 
+    margin-bottom: 1.4rem; 
+} 
+  
+.hero h1 { 
+    font-family: var(--display); 
+    font-weight: 400; 
+    font-size: clamp(3.2rem, 9.5vw, 7.6rem); 
+    line-height: 1.05; 
+    letter-spacing: -.02em; 
+    margin-bottom: 1.6rem; 
+} 
+  
+.hero p { 
+    font-size: 1.15rem; 
+    max-width: 28em; 
+    margin-bottom: 2rem; 
+} 
+  
+.btns { 
+    display: flex; 
+    gap: 1rem; 
+    flex-wrap: wrap; 
+} 
+  
+.btn { 
+    display: inline-block; 
+    padding: .8rem 1.7rem; 
+    font-weight: 700; 
+    text-decoration: none; 
+    background: var(--ink);  
+    color: var(--white); 
+    border: var(--border); 
+    box-shadow: 5px 5px 0 var(--white); 
+    transition: transform .12s, box-shadow .12s; 
+} 
+  
+.btn:hover { 
+    transform: translate(4px, 4px); 
+    box-shadow: 1px 1px 0 var(--white); 
+} 
+  
+.btn.alt { 
+    background: var(--white); 
+    color: var(--ink); 
+    box-shadow: 5px 5px 0 var(--ink); 
+} 
+  
+.btn.alt:hover { 
+    box-shadow: 1px 1px 0 var(--ink); 
+} 
+  
+.box { 
+    background: var(--white); 
+    border: var(--border); 
+    box-shadow: var(--pop); 
+    padding: .6rem 1.5rem; 
+} 
+  
+.box div { 
+    display: flex; 
+    justify-content: space-between; 
+    gap: 1rem; 
+    padding: .85rem 0; 
+    border-bottom: 2px dashed var(--ink); 
+} 
+  
+.box div:last-child { 
+    border-bottom: 0; 
+} 
+  
+.box dt { 
+    font-weight: 700; 
+} 
+  
+.box dd { 
+    text-align: right; 
+}
+/* ===== 영역 6. 소개 =====
+   기울어진 사진 자리와 소개 글, 정보 상자를 나란히 배치하고 꾸밉니다.
+*/
+.about { 
+    display: grid; 
+    grid-template-columns: 16rem 1fr 1fr; 
+    gap: 3rem; 
+    align-items: start; 
+} 
+  
+.photo { 
+    aspect-ratio: 4 / 5; 
+    background: var(--coral); 
+    border: var(--border); 
+    box-shadow: var(--pop); 
+    transform: rotate(-2.5deg); 
+    display: grid; 
+    place-items: center; 
+    font-family: var(--display); 
+    font-weight: 400; 
+    font-size: 6.5rem; 
+    overflow: hidden; 
+} 
+  
+.photo img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    display: block; 
+} 
+  
+.about-text p { 
+    margin-bottom: 1rem; 
+    max-width: 28em; 
+    font-size: 1.05rem; 
+} 
+  
+.about .box { 
+    background: var(--yellow); 
+}
+/* ===== 영역 7. 한눈에 보기 =====
+   굵은 테두리의 숫자 상자를 나란히 배치하고 숫자와 단위의 크기를 다르게 꾸밉니다.
+*/
+.nums { 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 1.8rem; 
+} 
+  
+.num { 
+    background: var(--white); 
+    border: var(--border); 
+    box-shadow: var(--pop); 
+    padding: 1.6rem; 
+ 
+} 
+  
+.num strong { 
+    display: block; 
+    font-family: var(--display); 
+    font-weight: 400; 
+    font-size: clamp(3.4rem, 7vw, 5.6rem); 
+    line-height: 1.05; 
+    font-variant-numeric: tabular-nums; 
+} 
+  
+.num strong small { 
+    font-size: .38em; 
+    margin-left: .2em; 
+} 
+  
+.num > span { 
+    font-weight: 700; 
+}
+/* ===== 영역 8. 프로젝트 카드와 분류 버튼 =====
+   분류 버튼과 프로젝트 카드를 꾸밉니다. 
+   카드를 화면 너비에 맞춰 자동으로 나열하고, 카드마다 다른 배경색과 눌리는 효과를 정합니다. 
+   선택된 분류 버튼이 구분되게 합니다.
+*/
+.filters { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: .8rem; 
+    margin-bottom: 2.2rem; 
+} 
+  
+.filter { 
+    font: inherit; 
+    font-weight: 700; 
+    padding: .4rem 1.3rem; 
+    border: var(--border); 
+    background: var(--white); 
+    color: var(--ink); 
+    box-shadow: 4px 4px 0 var(--ink); 
+    cursor: pointer; 
+    transition: transform .12s, box-shadow .12s; 
+} 
+  
+.filter:hover { 
+    transform: translate(3px, 3px); 
+    box-shadow: 1px 1px 0 var(--ink); 
+} 
+  
+.filter[aria-pressed="true"] { 
+    background: var(--ink); 
+    color: var(--white); 
+} 
+
+.cards { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); 
+    gap: 2rem; 
+} 
+  
+.card { 
+    display: flex; 
+    flex-direction: column; 
+    gap: .8rem; 
+    padding: 1.5rem; 
+    text-decoration: none; 
+    background: var(--white); 
+    border: var(--border); 
+    box-shadow: var(--pop); 
+    transition: transform .12s, box-shadow .12s; 
+} 
+  
+.card:nth-child(4n+1) { 
+    background: var(--yellow); 
+} 
+  
+.card:nth-child(4n+2) { 
+    background: var(--sky); 
+} 
+  
+.card:nth-child(4n+3) { 
+    background: var(--mint); 
+} 
+  
+.card:nth-child(4n) { 
+    background: var(--coral); 
+} 
+  
+.card:hover { 
+    transform: translate(5px, 5px); 
+    box-shadow: 1px 1px 0 var(--ink); 
+} 
+  
+.card-top { 
+    display: flex; 
+    justify-content: space-between; 
+    gap: 1rem; 
+    font-weight: 700; 
+    font-size: .9rem; 
+} 
+  
+.card .date { 
+    background: var(--white); 
+    border: 2px solid var(--ink); 
+    padding: 0 .7rem; 
+} 
+  
+.card h3 { 
+    font-family: var(--display); 
+    font-weight: 400; 
+    font-size: 1.7rem; 
+    line-height: 1.25; 
+} 
+  
+.card .learn { 
+    padding-top: .8rem; 
+    border-top: 2px dashed var(--ink); 
+    font-size: .95rem; 
+} 
+  
+.card .learn b { 
+    background: var(--ink); 
+    color: var(--white); 
+    padding: 0 .5rem; 
+    margin-right: .5rem; 
+    font-size: .85rem; 
+} 
+  
+.card .go { 
+    margin-top: auto; 
+    align-self: flex-start; 
+    background: var(--white); 
+    border: 2px solid var(--ink); 
+    padding: .3rem 1rem; 
+    font-weight: 700; 
+} 
+  
+.card:hover .go { 
+    background: var(--ink); 
+    color: var(--white); 
+}
+/* ===== 영역 9. 한 줄 회고 =====
+   색 배경 위에서 회고 상자의 테두리와 그림자, 질문과 답의 글자 모양을 정합니다.
+*/
+.retro { 
+    list-style: none; 
+    display: grid; 
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 1.8rem; 
+} 
+  
+.retro li { 
+    background: rgba(237, 255, 155, 0.8); 
+    border: var(--border); 
+    box-shadow: var(--pop); 
+    padding: 1.6rem; 
+} 
+  
+.retro .q { 
+    display: inline-block; 
+    background: var(--ink); 
+    color: var(--white); 
+    padding: 0 .7rem; 
+    font-weight: 700; 
+    font-size: .9rem; 
+    margin-bottom: .8rem; 
+} 
+  
+.retro .a { 
+    font-size: 1.15rem; 
+    line-height: 1.7; 
+} 
+/* ===== 영역 10. 연락 =====
+   연락 구역의 제목과 버튼을 양쪽 끝으로 벌려 배치합니다.
+*/
+.contact .inner { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: end; 
+    gap: 2rem; 
+    flex-wrap: wrap; 
+} 
+  
+.contact h2 { 
+    margin-bottom: .4rem; 
+} 
+/* ===== 영역 11. 푸터 =====
+   맨 아래 푸터의 배경색과 글자 배치를 정합니다.
+*/
+footer { 
+    background: var(--ink); 
+    color: var(--white); 
+    padding: 1.6rem 0; 
+    font-size: .9rem; 
+} 
+  
+footer .inner { 
+    display: flex; 
+    justify-content: space-between; 
+    flex-wrap: wrap; 
+    gap: .5rem; 
+} 
+/* ===== 영역 12. 좁은 화면 =====
+   휴대폰처럼 화면이 좁을 때만 적용할 규칙입니다. 
+   나란히 있던 영역을 세로로 쌓고, 가로 스크롤이 생기지 않게 합니다.
+*/
+@media (max-width: 900px) { 
+    .brand { 
+        font-size: 1.05rem; 
+    } 
+    .menu { 
+        gap: 0; 
+        font-size: .82rem; 
+    } 
+    .menu a { 
+        padding: .3rem .4rem; 
+    } 
+    .sec { 
+        padding: 4rem 0; 
+    } 
+    .hero { 
+        padding: 3.2rem 0 4rem; 
+    } 
+    .hero .inner, .about { 
+        grid-template-columns: 1fr; 
+        gap: 2rem; 
+    } 
+    .photo { 
+        max-width: 12rem; 
+        font-size: 4.5rem; 
+    } 
+    .nums { 
+        grid-template-columns: 1fr; 
+    } 
+    .retro { 
+        grid-template-columns: 1fr; 
+    } 
+} 
+@media (prefers-reduced-motion: reduce) { 
+    html { 
+        scroll-behavior: auto; 
+    } 
+    .btn, .card { 
+        transition: none; 
+    } 
+} 

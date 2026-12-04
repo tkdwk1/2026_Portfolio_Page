@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>프로젝트 기록 – 김태환</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- =========================================================
+       이 body 안을 학생이 작성합니다. (원색 블록 디자인)
+       "따라 하기" 문서의 1장을 보며 아래 8개 영역을 위에서부터 차례대로 만드세요.
+       class 와 id 이름은 문서와 똑같이 입력합니다.
+       ========================================================= -->
+
+  <!-- ===== 영역 1. 상단 메뉴 =====
+       화면 맨 위에 고정되는 영역입니다.
+       메인 화면으로 돌아가는 로고와 각 구역으로 이동하는 메뉴가 들어갑니다.
+  -->
+  <header class="nav">
+    <div class="inner">
+      <a class="brand" href="#top" title="메인 화면으로">&lt;tkdwk1 /&gt;</a>
+      <nav class="menu" aria-label="메뉴">
+        <a href="#about">소개</a>
+        <a href="#results">요약</a>
+        <a href="#projects">프로젝트</a>
+        <a href="#retro">회고</a>
+        <a href="#contact">연락</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== 영역 2. 첫 화면 =====
+       페이지를 열면 가장 먼저 보이는 구역입니다.
+       큰 제목, 한 줄 설명, 프로젝트로 이동하는 버튼, 기록 정보(시작 시기 등)를 보여 줍니다.
+       이 영역에서 주요 내용(main)을 시작합니다.
+  -->
+  <main>
+    <section class="sec hero" id="top">
+      <div class="inner">
+        <div>
+          <span class="tag">프로젝트 기록</span>
+          <h1>배우고<br>기억합니다</h1>
+          <p>웹 프로그래밍을 배우며 만든 프로젝트를 한곳에 모았습니다.
+            카드를 누르면 완성된 페이지로 이동합니다.</p>
+          <div class="btns">
+            <a class="btn" href="#projects">프로젝트 보기</a>
+            <a class="btn alt" href="https://github.com/YOUR-ID"
+              target="_blank" rel="noopener">GitHub 가기</a>
+          </div>
+        </div>
+        <dl class="box">
+          <div><dt>기억이 시작되는 시점</dt><dd>2026 년 9월</dd></div>
+          <div><dt>주로 쓰는 것</dt><dd>HTML, CSS, JavaScript</dd></div>
+          <div><dt>저장소</dt><dd>GitHub</dd></div>
+          <div><dt>가장 최근의 기억</dt><dd>2026 년 12월</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===== 영역 3. 소개 =====
+         나를 소개하는 구역입니다.
+         사진(또는 이름 글자)과 소개 글, 이름과 전공 같은 간단한 정보를 담습니다.
+    -->
+    <section class="sec" id="about">
+      <div class="inner">
+        <h2>소개</h2>
+        <p class="intro">여기에 기억을 남기는 사람입니다.</p>
+        <div class="about">
+          <div class="photo" aria-hidden="true">
+               <img src="images/profile.jpg" alt="김태환">
+          </div>
+          <div class="about-text">
+            <p>안녕하세요, 컴퓨터공학을 공부하는 김태환입니다.
+              웹 프로그래밍을 배우면서 눈에 보이는 화면을 직접 만드는 일이
+              생각보다 더 재밌다는 것을 깨달았습니다.</p>
+            <p>제작한 것들은 GitHub 에 올리고, 무엇을 배웠는지 한 줄씩 남겼습니다.
+              이 페이지는 저의 기억입니다.</p>
+          </div>
+          <dl class="box">
+            <div><dt>이름</dt><dd>김태환</dd></div>
+            <div><dt>전공</dt><dd>신라대학교 컴퓨터공학과</dd></div>
+            <div><dt>관심 분야</dt><dd>웹 프론트엔드, 웹 게임</dd></div>
+            <div><dt>목표</dt><dd>웹 개발자, 앱 개발자</dd></div>
+            <div>
+              <dt>이메일</dt>
+              <dd><a href="mailto:hello@example.com">kht456123789@gmail.com</a></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 영역 4. 한눈에 보기 =====
+         프로젝트 개수, 사용한 언어 수, 기록한 기간처럼 숫자로 요약하는 구역입니다.
+         숫자 부분은 JavaScript가 값을 넣어 줍니다.
+    -->
+    <section class="sec" id="results">
+      <div class="inner">
+        <h2>한눈에 보기</h2>
+        <p class="intro">현재까지의 기억</p>
+        <div class="nums">
+          <div class="num">
+            <strong>
+              <span class="count" id="projectCount" data-to="0">0</span><small>개</small>
+            </strong>
+            <span>완성한 프로젝트</span>
+          </div>
+          <div class="num">
+            <strong>
+              <span class="count" data-to="3">3</span><small>가지</small>
+            </strong>
+            <span>사용한 언어 (HTML, CSS, JavaScript)</span>
+          </div>
+          <div class="num">
+            <strong>
+              <span class="count" data-to="4">4</span><small>개월</small>
+            </strong>
+            <span>기억한 기간</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 영역 5. 프로젝트 =====
+         프로젝트 카드가 모이는 구역입니다.
+         분류 버튼이 들어갈 빈 상자와 카드가 들어갈 빈 상자만 만들어 둡니다.
+         내용은 JavaScript가 채웁니다.
+    -->
+    <section class="sec" id="projects">
+      <div class="inner">
+        <h2>프로젝트</h2>
+        <p class="intro">오래된 순서대로 정리했습니다.
+          카드를 누르면 완성된 페이지가 새 탭으로 열립니다.</p>
+        <div class="filters" id="filters"
+          role="group" aria-label="프로젝트 분류"></div>
+        <div class="cards" id="cards"></div>
+        <noscript>
+          <p>프로젝트 목록을 보려면 JavaScript 를 켜 주세요.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- ===== 영역 6. 한 줄 회고 =====
+         프로젝트를 하며 느낀 점을 짧게 정리하는 구역입니다.
+    -->
+    <section class="sec" id="retro">
+      <div class="inner">
+        <h2>한 줄 회고</h2>
+        <p class="intro">4개월간의 기억을 정리합니다.</p>
+        <ul class="retro">
+          <li>
+            <p class="q">가장 어려웠던 것</p>
+            <p class="a">JavaScript를 사용하여 동적으로 요소를 생성하고 조작하는 것이 가장 어려웠습니다.</p>
+          </li>
+          <li>
+            <p class="q">가장 재미있었던 것</p>
+            <p class="a">내가 만든 게임을 직접 눌러 보는 것이 가장 재미있었습니다.</p>
+          </li>
+          <li>
+            <p class="q">가장 뿌듯했던 것</p>
+            <p class="a">새로운 기능을 추가하였을때 문제없이 생각한 대로 잘 작동할때 가장 뿌듯했습니다.</p>
+          </li>
+          <li>
+            <p class="q">다음 목표</p>
+            <p class="a">실제로 사용자들이 쓸 페이지를 인터넷에 배포하고, 더 많은 사람들과 공유하고 싶습니다.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== 영역 7. 연락 =====
+         GitHub 주소나 이메일 등 연락할 방법을 안내하는 구역입니다.
+         이 영역의 끝에서 주요 내용(main)을 끝냅니다.
+    -->
+    <section class="sec contact" id="contact">
+      <div class="inner">
+        <div>
+          <h2>GitHub를 방문해 잠금해제</h2>
+          <p>더 많은 기억을 보시려면 GitHub를 방문해 잠금해제 하세요.</p>
+        </div>
+        <a class="btn" href="https://github.com/tkdwk1"
+          target="_blank" rel="noopener">github.com/tkdwk1</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== 영역 8. 푸터 =====
+       페이지 맨 아래 영역입니다. 저작권 표시와 사용한 기술을 적습니다.
+  -->
+  <footer>
+    <div class="inner">
+      <span>© 2026 김태환</span>
+      <span>HTML, CSS, JavaScript 로 만들었습니다.</span>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

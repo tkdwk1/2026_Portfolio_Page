@@ -56,7 +56,7 @@ const projects = [
       url: 'https://tkdwk1.github.io/Cafe-Kiosk_Page/' },
     { date: '2026.11', tech: 'HTML, CSS, JavaScript', 
       title: '오늘의 운세 뽑기', type: '앱', 
-      summary: '오늘의 운세를 뽑아 점쳐봅니다.', 
+      summary: '랜덤으로 오늘의 운세를 뽑아 운세를 확인합니다.', 
       learn: 'Math.random, 배열에서 무작위 선택', 
       url: 'https://tkdwk1.github.io/Fortune_Draw_Page/' },
     { date: '2026.11', tech: 'HTML, CSS, JavaScript', 
